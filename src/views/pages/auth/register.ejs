@@ -1,0 +1,112 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Register</h3>
+                </div>
+                <div class="card-body p-4">
+                    <% if (errors.general) { %>
+                        <div class="alert alert-danger">
+                            <%= errors.general %>
+                        </div>
+                    <% } %>
+                    <form action="/auth/register" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input 
+                                type="text" 
+                                class="form-control <%= errors.name ? 'is-invalid' : '' %>" 
+                                id="name" 
+                                name="name" 
+                                value="<%= formData ? formData.name || '' : '' %>"
+                                required
+                            >
+                            <% if (errors.name) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.name %>
+                                </div>
+                            <% } %>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input 
+                                type="email" 
+                                class="form-control <%= errors.email ? 'is-invalid' : '' %>" 
+                                id="email" 
+                                name="email" 
+                                value="<%= formData ? formData.email || '' : '' %>"
+                                required
+                            >
+                            <% if (errors.email) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.email %>
+                                </div>
+                            <% } %>
+                            <div class="form-text">We'll never share your email with anyone else.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                class="form-control <%= errors.phone ? 'is-invalid' : '' %>" 
+                                id="phone" 
+                                name="phone" 
+                                value="<%= formData ? formData.phone || '' : '' %>"
+                                required
+                            >
+                            <% if (errors.phone) { %>
+                                <div class="invalid-feedback">
+                                    <%= errors.phone %>
+                                </div>
+                            <% } %>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input 
+                                    type="password" 
+                                    class="form-control <%= errors.password ? 'is-invalid' : '' %>" 
+                                    id="password" 
+                                    name="password" 
+                                    required
+                                >
+                                <% if (errors.password) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.password %>
+                                    </div>
+                                <% } %>
+                                <div class="form-text">Password must be at least 8 characters long.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="password_confirm" class="form-label">Confirm Password</label>
+                                <input 
+                                    type="password" 
+                                    class="form-control <%= errors.password_confirm ? 'is-invalid' : '' %>" 
+                                    id="password_confirm" 
+                                    name="password_confirm" 
+                                    required
+                                >
+                                <% if (errors.password_confirm) { %>
+                                    <div class="invalid-feedback">
+                                        <%= errors.password_confirm %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                            <label class="form-check-label" for="terms">I agree to the <a href="#">Terms and Conditions</a></label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    Already have an account? <a href="/auth/login">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,98 @@
+/* Custom CSS for Temple Management System */
+
+/* Global styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), url('../img/bg-pattern.png');
+    background-size: cover;
+    padding: 80px 0;
+}
+
+/* Cards */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 4px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: #ff6b00;
+    border-color: #ff6b00;
+}
+
+.btn-primary:hover {
+    background-color: #e45e00;
+    border-color: #e45e00;
+}
+
+.btn-outline-primary {
+    color: #ff6b00;
+    border-color: #ff6b00;
+}
+
+.btn-outline-primary:hover {
+    background-color: #ff6b00;
+    border-color: #ff6b00;
+}
+
+/* Navbar */
+.navbar-dark.bg-primary {
+    background-color: #333 !important;
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+}
+
+/* Dashboard */
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background-color: #f8f9fa;
+    padding: 20px 0;
+}
+
+.sidebar .nav-link {
+    color: #333;
+    padding: 10px 20px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+}
+
+.sidebar .nav-link.active, 
+.sidebar .nav-link:hover {
+    background-color: #ff6b00;
+    color: white;
+}
+
+/* Admin dashboard */
+.stats-card {
+    background: linear-gradient(135deg, #ff6b00, #ff9f00);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Custom form styles */
+.form-control:focus {
+    border-color: #ff6b00;
+    box-shadow: 0 0 0 0.25rem rgba(255, 107, 0, 0.25);
+}

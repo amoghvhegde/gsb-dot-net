@@ -1,0 +1,4 @@
+build: null
+build_path: null
+dev: PORT=3010 NODE_ENV=development node src/app.js
+install: npm install

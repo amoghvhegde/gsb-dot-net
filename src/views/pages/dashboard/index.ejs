@@ -1,0 +1,105 @@
+<%- include('../../layouts/main', { title: title }) %>
+
+<div class="container mt-4">
+  <h1 class="mb-4">Dashboard</h1>
+  
+  <div class="row">
+    <div class="col-md-3 mb-4">
+      <%- include('../../partials/dashboard-sidebar') %>
+    </div>
+    
+    <div class="col-md-9">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Welcome, <%= user.name %></h5>
+        </div>
+        <div class="card-body">
+          <p>Welcome to your temple management dashboard. From here, you can manage your profile, view your bookings, and track your donations.</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <!-- Recent Bookings -->
+        <div class="col-md-6 mb-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Recent Bookings</h5>
+              <a href="/dashboard/bookings" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+              <% if (bookings && bookings.length > 0) { %>
+                <div class="list-group list-group-flush">
+                  <% bookings.slice(0, 3).forEach(booking => { %>
+                    <div class="list-group-item px-0">
+                      <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1"><%= booking.pooja_name || booking.event_name %></h6>
+                        <small><%= new Date(booking.booking_date).toLocaleDateString() %></small>
+                      </div>
+                      <small>Status: <span class="badge bg-<%= booking.status === 'confirmed' ? 'success' : (booking.status === 'pending' ? 'warning' : 'secondary') %>"><%= booking.status %></span></small>
+                    </div>
+                  <% }); %>
+                </div>
+              <% } else { %>
+                <p class="text-muted">You don't have any bookings yet.</p>
+                <a href="/poojas" class="btn btn-sm btn-primary">Book a Pooja</a>
+                <a href="/events" class="btn btn-sm btn-outline-primary ms-2">View Events</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recent Donations -->
+        <div class="col-md-6 mb-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Recent Donations</h5>
+              <a href="/dashboard/donations" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+              <% if (donations && donations.length > 0) { %>
+                <div class="list-group list-group-flush">
+                  <% donations.slice(0, 3).forEach(donation => { %>
+                    <div class="list-group-item px-0">
+                      <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1"><%= donation.purpose || 'General Donation' %></h6>
+                        <small><%= new Date(donation.donation_date).toLocaleDateString() %></small>
+                      </div>
+                      <small>Amount: ₹<%= donation.amount.toFixed(2) %></small>
+                    </div>
+                  <% }); %>
+                </div>
+              <% } else { %>
+                <p class="text-muted">You haven't made any donations yet.</p>
+                <a href="/donate" class="btn btn-sm btn-primary">Make a Donation</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Actions -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <a href="/poojas" class="btn btn-primary btn-block w-100">Book a Pooja</a>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <a href="/events" class="btn btn-outline-primary btn-block w-100">View Events</a>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <a href="/donate" class="btn btn-outline-success btn-block w-100">Make a Donation</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

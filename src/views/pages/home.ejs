@@ -1,0 +1,187 @@
+<!-- Hero Section -->
+<section class="hero-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h1 class="display-4 fw-bold">Welcome to GSB Mandal</h1>
+                <p class="lead text-muted">Your spiritual journey begins here. Explore our events, services, and connect with our community.</p>
+                <div class="d-flex gap-3">
+                    <a href="/events" class="btn btn-primary px-4 py-2">Upcoming Events</a>
+                    <a href="/donate/now" class="btn btn-outline-primary px-4 py-2">Make a Donation</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <img src="/img/temple.jpg" alt="Temple" class="img-fluid rounded-3 shadow" onerror="this.src='https://placehold.co/600x400?text=Temple+Image'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Upcoming Events</h2>
+        <div class="row">
+            <% if (upcomingEvents && upcomingEvents.length > 0) { %>
+                <% upcomingEvents.forEach(event => { %>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <% if (event.image) { %>
+                                <img src="<%= event.image %>" class="card-img-top" alt="<%= event.title %>" style="height: 200px; object-fit: cover;">
+                            <% } else { %>
+                                <img src="https://placehold.co/600x400?text=<%= encodeURIComponent(event.title) %>" class="card-img-top" alt="<%= event.title %>" style="height: 200px; object-fit: cover;">
+                            <% } %>
+                            <div class="card-body">
+                                <h5 class="card-title"><%= event.title %></h5>
+                                <p class="card-text text-muted">
+                                    <i class="fas fa-calendar-alt me-2"></i><%= new Date(event.event_date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %>
+                                    <br>
+                                    <i class="fas fa-clock me-2"></i><%= event.event_time || 'TBA' %>
+                                    <br>
+                                    <i class="fas fa-map-marker-alt me-2"></i><%= event.location || 'Main Temple' %>
+                                </p>
+                                <a href="/events/<%= event.id %>" class="btn btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="col-12 text-center">
+                    <p>No upcoming events at the moment. Check back later!</p>
+                </div>
+            <% } %>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/events" class="btn btn-primary">View All Events</a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Services</h2>
+        <div class="row">
+            <% if (poojas && poojas.length > 0) { %>
+                <% poojas.forEach(pooja => { %>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <% if (pooja.image) { %>
+                                <img src="<%= pooja.image %>" class="card-img-top" alt="<%= pooja.name %>" style="height: 200px; object-fit: cover;">
+                            <% } else { %>
+                                <img src="https://placehold.co/600x400?text=<%= encodeURIComponent(pooja.name) %>" class="card-img-top" alt="<%= pooja.name %>" style="height: 200px; object-fit: cover;">
+                            <% } %>
+                            <div class="card-body">
+                                <h5 class="card-title"><%= pooja.name %></h5>
+                                <p class="card-text"><%= pooja.description ? pooja.description.substring(0, 100) + '...' : 'No description available.' %></p>
+                                <p class="fw-bold">₹<%= pooja.price.toFixed(2) %></p>
+                                <a href="/poojas/<%= pooja.id %>" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="col-12 text-center">
+                    <p>No services available at the moment.</p>
+                </div>
+            <% } %>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/poojas" class="btn btn-primary">Explore All Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h2>Support Our Temple</h2>
+                <p class="lead">Your donations help us maintain our temple and support community services.</p>
+                <p>All donations are tax-deductible and will be used to support our various temple activities, maintenance, and charitable initiatives.</p>
+                <a href="/donate/now" class="btn btn-primary">Make a Donation</a>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Top Donors</h4>
+                    </div>
+                    <div class="card-body">
+                        <% if (topDonors && topDonors.length > 0) { %>
+                            <ul class="list-group list-group-flush">
+                                <% topDonors.forEach((donor, index) => { %>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <%= index + 1 %>. <%= donor.name %>
+                                        <span class="badge bg-primary rounded-pill">₹<%= donor.total_amount.toFixed(2) %></span>
+                                    </li>
+                                <% }); %>
+                            </ul>
+                        <% } else { %>
+                            <p class="text-center">Be the first to donate!</p>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 order-md-2 mb-4 mb-md-0">
+                <h2>About Our Temple</h2>
+                <p class="lead">Serving the community for over 50 years</p>
+                <p>Our temple is a place of worship, learning, and community service. We strive to preserve and promote our cultural and spiritual heritage while adapting to the needs of the modern world.</p>
+                <a href="/about" class="btn btn-outline-primary">Learn More About Us</a>
+            </div>
+            <div class="col-md-6 order-md-1">
+                <img src="/img/about.jpg" class="img-fluid rounded shadow" alt="About Us" onerror="this.src='https://placehold.co/600x400?text=About+Us'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Get in Touch</h2>
+            <p class="lead">Have questions? We're here to help!</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center py-4 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-map-marker-alt fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Visit Us</h5>
+                        <p class="card-text">123 Temple Street, City, State, PIN - 123456</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center py-4 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-phone-alt fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Call Us</h5>
+                        <p class="card-text">+91 1234567890<br>+91 9876543210</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center py-4 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-envelope fa-3x mb-3 text-primary"></i>
+                        <h5 class="card-title">Email Us</h5>
+                        <p class="card-text">info@templemanagement.com<br>contact@templemanagement.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/contact" class="btn btn-primary">Contact Us</a>
+        </div>
+    </div>
+</section>

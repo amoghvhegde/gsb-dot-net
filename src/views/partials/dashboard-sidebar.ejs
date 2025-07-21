@@ -1,0 +1,20 @@
+<div class="list-group shadow-sm">
+  <a href="/dashboard" class="list-group-item list-group-item-action <%= req.path === '/dashboard' ? 'active' : '' %>">
+    <i class="fa fa-tachometer-alt me-2"></i> Dashboard
+  </a>
+  <a href="/dashboard/profile" class="list-group-item list-group-item-action <%= req.path === '/dashboard/profile' ? 'active' : '' %>">
+    <i class="fa fa-user me-2"></i> My Profile
+  </a>
+  <a href="/dashboard/change-password" class="list-group-item list-group-item-action <%= req.path === '/dashboard/change-password' ? 'active' : '' %>">
+    <i class="fa fa-key me-2"></i> Change Password
+  </a>
+  <a href="/dashboard/bookings" class="list-group-item list-group-item-action <%= req.path === '/dashboard/bookings' ? 'active' : '' %>">
+    <i class="fa fa-calendar me-2"></i> My Bookings
+  </a>
+  <a href="/dashboard/donations" class="list-group-item list-group-item-action <%= req.path === '/dashboard/donations' ? 'active' : '' %>">
+    <i class="fa fa-gift me-2"></i> My Donations
+  </a>
+  <a href="/auth/logout" class="list-group-item list-group-item-action text-danger">
+    <i class="fa fa-sign-out-alt me-2"></i> Logout
+  </a>
+</div>
